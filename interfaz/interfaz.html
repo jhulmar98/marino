@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Mapa</title>
+
+  <!-- Estilos del mapa -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- Estilos de la interfaz -->
+  <link
+    rel="stylesheet"
+    href="./interfaz.css?v=capas1"
+  >
+</head>
+
+<body>
+  <!-- Mapa principal -->
+  <main
+    id="map"
+    aria-label="Mapa municipal"
+  ></main>
+
+  <!-- Tarjetas flotantes -->
+  <div class="map-panels">
+
+    <!-- Control de geocercas -->
+    <aside
+      class="geofence-control"
+      aria-label="Control de geocercas"
+    >
+      <label class="switch-row">
+        <span>Activar geocercas</span>
+
+        <input
+          id="toggleGeofences"
+          class="switch-input"
+          type="checkbox"
+          checked
+          disabled
+        >
+
+        <span
+          class="switch-track"
+          aria-hidden="true"
+        ></span>
+      </label>
+
+      <details
+        id="sectorDropdown"
+        class="sector-dropdown"
+      >
+        <summary>Seleccionar sectores</summary>
+
+        <div class="sector-dropdown__content">
+          <label class="select-all">
+            <input
+              id="selectAll"
+              type="checkbox"
+              disabled
+            >
+
+            <span>Seleccionar todos</span>
+          </label>
+
+          <ul
+            id="sectorList"
+            class="sector-list"
+            aria-label="Sectores disponibles"
+          ></ul>
+        </div>
+      </details>
+
+      <p
+        id="status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      >
+        Cargando geocercas…
+      </p>
+    </aside>
+
+    <!-- Herramientas desplegables -->
+    <details class="tools-card" open>
+      <summary class="tools-card__summary">
+        <span>Herramientas</span>
+
+        <span
+          class="tools-card__arrow"
+          aria-hidden="true"
+        >⌄</span>
+      </summary>
+
+      <div class="tools-card__body">
+
+        <!-- Pestañas horizontales -->
+        <div
+          class="tools-tabs"
+          role="tablist"
+          aria-label="Herramientas del mapa"
+          aria-orientation="horizontal"
+        >
+          <button
+            id="tabElements"
+            class="tools-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelElements"
+            tabindex="0"
+            data-tool="elements"
+          >
+            Elementos
+          </button>
+
+          <button
+            id="tabRoute"
+            class="tools-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelRoute"
+            tabindex="-1"
+            data-tool="route"
+          >
+            Ruta
+          </button>
+
+          <button
+            id="tabLegend"
+            class="tools-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelLegend"
+            tabindex="-1"
+            data-tool="legend"
+          >
+            Leyenda
+          </button>
+
+          <button
+            id="tabExport"
+            class="tools-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelExport"
+            tabindex="-1"
+            data-tool="export"
+          >
+            Exportar
+          </button>
+        </div>
+
+        <!-- elementos.js genera sus controles aquí -->
+        <section
+          id="panelElements"
+          class="tool-panel"
+          role="tabpanel"
+          aria-labelledby="tabElements"
+          tabindex="0"
+        >
+          <p class="tool-panel__message">
+            Cargando elementos…
+          </p>
+        </section>
+
+        <!-- ruta.js genera sus controles aquí -->
+        <section
+          id="panelRoute"
+          class="tool-panel"
+          role="tabpanel"
+          aria-labelledby="tabRoute"
+          tabindex="0"
+          hidden
+        >
+          <p class="tool-panel__message">
+            Cargando herramienta de ruta…
+          </p>
+        </section>
+
+        <!-- Leyenda -->
+        <section
+          id="panelLegend"
+          class="tool-panel"
+          role="tabpanel"
+          aria-labelledby="tabLegend"
+          tabindex="0"
+          hidden
+        >
+          <h2 class="tool-panel__title">
+            Insertar leyenda
+          </h2>
+
+          <p class="tool-panel__message">
+            Próximamente
+          </p>
+        </section>
+
+        <!-- Exportación pendiente -->
+        <section
+          id="panelExport"
+          class="tool-panel"
+          role="tabpanel"
+          aria-labelledby="tabExport"
+          tabindex="0"
+          hidden
+        >
+          <h2 class="tool-panel__title">
+            Exportar mapa
+          </h2>
+
+          <p class="tool-panel__message">
+            Próximamente
+          </p>
+        </section>
+
+      </div>
+    </details>
+
+  </div>
+
+  <noscript>
+    Activa JavaScript para visualizar el mapa.
+  </noscript>
+
+  <!-- Librería del mapa -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  ></script>
+
+  <!-- Mapa, geocercas y navegación -->
+  <script
+    type="module"
+    src="./interfaz.js"
+  ></script>
+
+  <!-- Herramienta de elementos -->
+  <script
+    type="module"
+    src="../herramientas/elementos.js"
+  ></script>
+
+  <!-- Ruta con borde blanco y flechas -->
+  <script
+    type="module"
+    src="../herramientas/ruta.js?v=4"
+  ></script>
+
+  <!-- Herramienta de leyenda -->
+  <script
+    type="module"
+    src="../herramientas/leyenda.js"
+  ></script>
+  <script
+    type="module"
+    src="../herramientas/exportar.js?v=1"
+  ></script>
+
+  <!-- Capas locales de incidencias y colegios -->
+  <script type="module" src="../herramientas/mapa-calor.js"></script>
+  <script type="module" src="../herramientas/colegios.js"></script>
+</body>
+</html>
