@@ -214,7 +214,7 @@ function iniciarMapaCalor() {
       }
       capa = L.heatLayer([], {
         pane: "incidenciasCalorPane", radius: 28, blur: 20,
-        minOpacity: 0.3, maxZoom: 17, max: 1,
+        minOpacity: 0.15, maxZoom: 17, max: 2,
         gradient: { 0.2: "#2563eb", 0.4: "#06b6d4", 0.6: "#facc15", 0.8: "#f97316", 1: "#dc2626" }
       });
       datos = resultado;
